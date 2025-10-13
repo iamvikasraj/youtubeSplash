@@ -33,6 +33,7 @@ struct TopNav: View {
                 }
             }
             .padding(16)
+            .frame(maxWidth: .infinity)
             // Optionally add more content here (e.g., filters)
         }
         .background(Color(red: 0.06, green: 0.06, blue: 0.06).ignoresSafeArea(edges: .top))
