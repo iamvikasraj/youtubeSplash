@@ -7,7 +7,6 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		721ED9C22BD4683C0034F2B8 /* HomePage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 721ED9C12BD4683C0034F2B8 /* HomePage.swift */; };
 		721ED9C42BD470990034F2B8 /* TopNav.swift in Sources */ = {isa = PBXBuildFile; fileRef = 721ED9C32BD470990034F2B8 /* TopNav.swift */; };
 		721ED9C62BD5028C0034F2B8 /* BottomNav.swift in Sources */ = {isa = PBXBuildFile; fileRef = 721ED9C52BD5028C0034F2B8 /* BottomNav.swift */; };
 		724D5CE52BDA52940019620F /* VideoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 724D5CE42BDA52940019620F /* VideoView.swift */; };
@@ -15,13 +14,23 @@
 		728016E12BD41D27003416C9 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 728016E02BD41D27003416C9 /* ContentView.swift */; };
 		728016E32BD41D29003416C9 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 728016E22BD41D29003416C9 /* Assets.xcassets */; };
 		728016E62BD41D29003416C9 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 728016E52BD41D29003416C9 /* Preview Assets.xcassets */; };
-		728016EE2BD41D67003416C9 /* Lottie in Frameworks */ = {isa = PBXBuildFile; productRef = 728016ED2BD41D67003416C9 /* Lottie */; };
 		728016F02BD41D7B003416C9 /* LottieView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 728016EF2BD41D7B003416C9 /* LottieView.swift */; };
 		728016F22BD41DAD003416C9 /* youtube.json in Resources */ = {isa = PBXBuildFile; fileRef = 728016F12BD41DAD003416C9 /* youtube.json */; };
+		774133FD3003C43C001AF10F /* Lottie in Frameworks */ = {isa = PBXBuildFile; productRef = 774133FC3003C43C001AF10F /* Lottie */; };
+		FEEDFACE0000000000000007 /* Theme.swift in Sources */ = {isa = PBXBuildFile; fileRef = FEEDFACE0000000000000006 /* Theme.swift */; };
+		FEEDFACE0000000000000009 /* FilterBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = FEEDFACE0000000000000008 /* FilterBar.swift */; };
+		FEEDFACE000000000000000D /* AppRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = FEEDFACE000000000000000C /* AppRouter.swift */; };
+		FEEDFACE000000000000001C /* SplashScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = FEEDFACE000000000000001B /* SplashScreen.swift */; };
+		FEEDFACE000000000000001E /* ShortInfoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FEEDFACE000000000000001D /* ShortInfoView.swift */; };
+		FEEDFACE000000000000000F /* FeedVideo.swift in Sources */ = {isa = PBXBuildFile; fileRef = FEEDFACE000000000000000E /* FeedVideo.swift */; };
+		FEEDFACE0000000000000011 /* HomeScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = FEEDFACE0000000000000010 /* HomeScreen.swift */; };
+		FEEDFACE0000000000000013 /* ShortsScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = FEEDFACE0000000000000012 /* ShortsScreen.swift */; };
+		FEEDFACE0000000000000015 /* ChannelsScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = FEEDFACE0000000000000014 /* ChannelsScreen.swift */; };
+		FEEDFACE0000000000000017 /* YouScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = FEEDFACE0000000000000016 /* YouScreen.swift */; };
+		FEEDFACE0000000000000019 /* RouteView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FEEDFACE0000000000000018 /* RouteView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		721ED9C12BD4683C0034F2B8 /* HomePage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomePage.swift; sourceTree = "<group>"; };
 		721ED9C32BD470990034F2B8 /* TopNav.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TopNav.swift; sourceTree = "<group>"; };
 		721ED9C52BD5028C0034F2B8 /* BottomNav.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BottomNav.swift; sourceTree = "<group>"; };
 		724D5CE42BDA52940019620F /* VideoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoView.swift; sourceTree = "<group>"; };
@@ -32,6 +41,17 @@
 		728016E52BD41D29003416C9 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		728016EF2BD41D7B003416C9 /* LottieView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LottieView.swift; sourceTree = "<group>"; };
 		728016F12BD41DAD003416C9 /* youtube.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = youtube.json; sourceTree = "<group>"; };
+		FEEDFACE0000000000000006 /* Theme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Theme.swift; sourceTree = "<group>"; };
+		FEEDFACE0000000000000008 /* FilterBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FilterBar.swift; sourceTree = "<group>"; };
+		FEEDFACE000000000000000C /* AppRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppRouter.swift; sourceTree = "<group>"; };
+		FEEDFACE000000000000001B /* SplashScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplashScreen.swift; sourceTree = "<group>"; };
+		FEEDFACE000000000000001D /* ShortInfoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShortInfoView.swift; sourceTree = "<group>"; };
+		FEEDFACE000000000000000E /* FeedVideo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FeedVideo.swift; sourceTree = "<group>"; };
+		FEEDFACE0000000000000010 /* HomeScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeScreen.swift; sourceTree = "<group>"; };
+		FEEDFACE0000000000000012 /* ShortsScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShortsScreen.swift; sourceTree = "<group>"; };
+		FEEDFACE0000000000000014 /* ChannelsScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChannelsScreen.swift; sourceTree = "<group>"; };
+		FEEDFACE0000000000000016 /* YouScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YouScreen.swift; sourceTree = "<group>"; };
+		FEEDFACE0000000000000018 /* RouteView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RouteView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -39,7 +59,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				728016EE2BD41D67003416C9 /* Lottie in Frameworks */,
+				774133FD3003C43C001AF10F /* Lottie in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -65,16 +85,14 @@
 		728016DD2BD41D27003416C9 /* youtubeSplash */ = {
 			isa = PBXGroup;
 			children = (
-				728016DE2BD41D27003416C9 /* youtubeSplashApp.swift */,
-				728016E02BD41D27003416C9 /* ContentView.swift */,
+				FEEDFACE0000000000000001 /* App */,
+				FEEDFACE000000000000001A /* Models */,
+				FEEDFACE0000000000000002 /* Views */,
+				FEEDFACE0000000000000003 /* Components */,
+				FEEDFACE0000000000000004 /* Theme */,
+				FEEDFACE0000000000000005 /* Resources */,
 				728016E22BD41D29003416C9 /* Assets.xcassets */,
-				728016F12BD41DAD003416C9 /* youtube.json */,
 				728016E42BD41D29003416C9 /* Preview Content */,
-				728016EF2BD41D7B003416C9 /* LottieView.swift */,
-				721ED9C12BD4683C0034F2B8 /* HomePage.swift */,
-				721ED9C32BD470990034F2B8 /* TopNav.swift */,
-				721ED9C52BD5028C0034F2B8 /* BottomNav.swift */,
-				724D5CE42BDA52940019620F /* VideoView.swift */,
 			);
 			path = youtubeSplash;
 			sourceTree = "<group>";
@@ -85,6 +103,66 @@
 				728016E52BD41D29003416C9 /* Preview Assets.xcassets */,
 			);
 			path = "Preview Content";
+			sourceTree = "<group>";
+		};
+		FEEDFACE0000000000000001 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				728016DE2BD41D27003416C9 /* youtubeSplashApp.swift */,
+				728016E02BD41D27003416C9 /* ContentView.swift */,
+				FEEDFACE000000000000000C /* AppRouter.swift */,
+				FEEDFACE000000000000001B /* SplashScreen.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		FEEDFACE000000000000001A /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				FEEDFACE000000000000000E /* FeedVideo.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		FEEDFACE0000000000000002 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				FEEDFACE0000000000000010 /* HomeScreen.swift */,
+				FEEDFACE0000000000000012 /* ShortsScreen.swift */,
+				FEEDFACE0000000000000014 /* ChannelsScreen.swift */,
+				FEEDFACE0000000000000016 /* YouScreen.swift */,
+				724D5CE42BDA52940019620F /* VideoView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		FEEDFACE0000000000000003 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				721ED9C32BD470990034F2B8 /* TopNav.swift */,
+				721ED9C52BD5028C0034F2B8 /* BottomNav.swift */,
+				FEEDFACE0000000000000008 /* FilterBar.swift */,
+				FEEDFACE0000000000000018 /* RouteView.swift */,
+				FEEDFACE000000000000001D /* ShortInfoView.swift */,
+				728016EF2BD41D7B003416C9 /* LottieView.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		FEEDFACE0000000000000004 /* Theme */ = {
+			isa = PBXGroup;
+			children = (
+				FEEDFACE0000000000000006 /* Theme.swift */,
+			);
+			path = Theme;
+			sourceTree = "<group>";
+		};
+		FEEDFACE0000000000000005 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				728016F12BD41DAD003416C9 /* youtube.json */,
+			);
+			path = Resources;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -104,7 +182,7 @@
 			);
 			name = youtubeSplash;
 			packageProductDependencies = (
-				728016ED2BD41D67003416C9 /* Lottie */,
+				774133FC3003C43C001AF10F /* Lottie */,
 			);
 			productName = youtubeSplash;
 			productReference = 728016DB2BD41D27003416C9 /* youtubeSplash.app */;
@@ -135,7 +213,7 @@
 			);
 			mainGroup = 728016D22BD41D27003416C9;
 			packageReferences = (
-				728016EC2BD41D67003416C9 /* XCRemoteSwiftPackageReference "lottie-ios" */,
+				774133FB3003C43C001AF10F /* XCRemoteSwiftPackageReference "lottie-ios" */,
 			);
 			productRefGroup = 728016DC2BD41D27003416C9 /* Products */;
 			projectDirPath = "";
@@ -168,7 +246,17 @@
 				724D5CE52BDA52940019620F /* VideoView.swift in Sources */,
 				728016DF2BD41D27003416C9 /* youtubeSplashApp.swift in Sources */,
 				728016F02BD41D7B003416C9 /* LottieView.swift in Sources */,
-				721ED9C22BD4683C0034F2B8 /* HomePage.swift in Sources */,
+				FEEDFACE0000000000000007 /* Theme.swift in Sources */,
+				FEEDFACE0000000000000009 /* FilterBar.swift in Sources */,
+				FEEDFACE000000000000000D /* AppRouter.swift in Sources */,
+				FEEDFACE000000000000001C /* SplashScreen.swift in Sources */,
+				FEEDFACE000000000000001E /* ShortInfoView.swift in Sources */,
+				FEEDFACE000000000000000F /* FeedVideo.swift in Sources */,
+				FEEDFACE0000000000000011 /* HomeScreen.swift in Sources */,
+				FEEDFACE0000000000000013 /* ShortsScreen.swift in Sources */,
+				FEEDFACE0000000000000015 /* ChannelsScreen.swift in Sources */,
+				FEEDFACE0000000000000017 /* YouScreen.swift in Sources */,
+				FEEDFACE0000000000000019 /* RouteView.swift in Sources */,
 				721ED9C62BD5028C0034F2B8 /* BottomNav.swift in Sources */,
 				721ED9C42BD470990034F2B8 /* TopNav.swift in Sources */,
 			);
@@ -380,23 +468,23 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
-		728016EC2BD41D67003416C9 /* XCRemoteSwiftPackageReference "lottie-ios" */ = {
+		774133FB3003C43C001AF10F /* XCRemoteSwiftPackageReference "lottie-ios" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/airbnb/lottie-ios";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 4.4.3;
+				minimumVersion = 4.6.1;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		728016ED2BD41D67003416C9 /* Lottie */ = {
+		774133FC3003C43C001AF10F /* Lottie */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 728016EC2BD41D67003416C9 /* XCRemoteSwiftPackageReference "lottie-ios" */;
+			package = 774133FB3003C43C001AF10F /* XCRemoteSwiftPackageReference "lottie-ios" */;
 			productName = Lottie;
 		};
-/* End XCSwiftPackageProductDependency section */
+	/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 728016D32BD41D27003416C9 /* Project object */;
 }
