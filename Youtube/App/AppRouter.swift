@@ -1,6 +1,6 @@
 //
 //  AppRouter.swift
-//  youtubeSplash
+//  Youtube
 //
 //  Shared navigation state: which bottom tab is active, which modal
 //  sheet (if any) is presented, and the selected home-feed filter.

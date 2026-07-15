@@ -1,6 +1,6 @@
 //
 //  Theme.swift
-//  youtubeSplash
+//  Youtube
 //
 //  Central palette and layout constants so the YouTube-style chrome
 //  stays consistent and adjustable in one place.

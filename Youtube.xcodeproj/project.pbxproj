@@ -10,7 +10,7 @@
 		721ED9C42BD470990034F2B8 /* TopNav.swift in Sources */ = {isa = PBXBuildFile; fileRef = 721ED9C32BD470990034F2B8 /* TopNav.swift */; };
 		721ED9C62BD5028C0034F2B8 /* BottomNav.swift in Sources */ = {isa = PBXBuildFile; fileRef = 721ED9C52BD5028C0034F2B8 /* BottomNav.swift */; };
 		724D5CE52BDA52940019620F /* VideoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 724D5CE42BDA52940019620F /* VideoView.swift */; };
-		728016DF2BD41D27003416C9 /* youtubeSplashApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 728016DE2BD41D27003416C9 /* youtubeSplashApp.swift */; };
+		728016DF2BD41D27003416C9 /* YoutubeApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 728016DE2BD41D27003416C9 /* YoutubeApp.swift */; };
 		728016E12BD41D27003416C9 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 728016E02BD41D27003416C9 /* ContentView.swift */; };
 		728016E32BD41D29003416C9 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 728016E22BD41D29003416C9 /* Assets.xcassets */; };
 		728016E62BD41D29003416C9 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 728016E52BD41D29003416C9 /* Preview Assets.xcassets */; };
@@ -34,8 +34,8 @@
 		721ED9C32BD470990034F2B8 /* TopNav.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TopNav.swift; sourceTree = "<group>"; };
 		721ED9C52BD5028C0034F2B8 /* BottomNav.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BottomNav.swift; sourceTree = "<group>"; };
 		724D5CE42BDA52940019620F /* VideoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoView.swift; sourceTree = "<group>"; };
-		728016DB2BD41D27003416C9 /* youtubeSplash.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = youtubeSplash.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		728016DE2BD41D27003416C9 /* youtubeSplashApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = youtubeSplashApp.swift; sourceTree = "<group>"; };
+		728016DB2BD41D27003416C9 /* Youtube.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Youtube.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		728016DE2BD41D27003416C9 /* YoutubeApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YoutubeApp.swift; sourceTree = "<group>"; };
 		728016E02BD41D27003416C9 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		728016E22BD41D29003416C9 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		728016E52BD41D29003416C9 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
@@ -69,7 +69,7 @@
 		728016D22BD41D27003416C9 = {
 			isa = PBXGroup;
 			children = (
-				728016DD2BD41D27003416C9 /* youtubeSplash */,
+				728016DD2BD41D27003416C9 /* Youtube */,
 				728016DC2BD41D27003416C9 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -77,12 +77,12 @@
 		728016DC2BD41D27003416C9 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				728016DB2BD41D27003416C9 /* youtubeSplash.app */,
+				728016DB2BD41D27003416C9 /* Youtube.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
 		};
-		728016DD2BD41D27003416C9 /* youtubeSplash */ = {
+		728016DD2BD41D27003416C9 /* Youtube */ = {
 			isa = PBXGroup;
 			children = (
 				FEEDFACE0000000000000001 /* App */,
@@ -94,7 +94,7 @@
 				728016E22BD41D29003416C9 /* Assets.xcassets */,
 				728016E42BD41D29003416C9 /* Preview Content */,
 			);
-			path = youtubeSplash;
+			path = Youtube;
 			sourceTree = "<group>";
 		};
 		728016E42BD41D29003416C9 /* Preview Content */ = {
@@ -108,7 +108,7 @@
 		FEEDFACE0000000000000001 /* App */ = {
 			isa = PBXGroup;
 			children = (
-				728016DE2BD41D27003416C9 /* youtubeSplashApp.swift */,
+				728016DE2BD41D27003416C9 /* YoutubeApp.swift */,
 				728016E02BD41D27003416C9 /* ContentView.swift */,
 				FEEDFACE000000000000000C /* AppRouter.swift */,
 				FEEDFACE000000000000001B /* SplashScreen.swift */,
@@ -168,9 +168,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		728016DA2BD41D27003416C9 /* youtubeSplash */ = {
+		728016DA2BD41D27003416C9 /* Youtube */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = 728016E92BD41D29003416C9 /* Build configuration list for PBXNativeTarget "youtubeSplash" */;
+			buildConfigurationList = 728016E92BD41D29003416C9 /* Build configuration list for PBXNativeTarget "Youtube" */;
 			buildPhases = (
 				728016D72BD41D27003416C9 /* Sources */,
 				728016D82BD41D27003416C9 /* Frameworks */,
@@ -180,12 +180,12 @@
 			);
 			dependencies = (
 			);
-			name = youtubeSplash;
+			name = Youtube;
 			packageProductDependencies = (
 				774133FC3003C43C001AF10F /* Lottie */,
 			);
-			productName = youtubeSplash;
-			productReference = 728016DB2BD41D27003416C9 /* youtubeSplash.app */;
+			productName = Youtube;
+			productReference = 728016DB2BD41D27003416C9 /* Youtube.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -203,7 +203,7 @@
 					};
 				};
 			};
-			buildConfigurationList = 728016D62BD41D27003416C9 /* Build configuration list for PBXProject "youtubeSplash" */;
+			buildConfigurationList = 728016D62BD41D27003416C9 /* Build configuration list for PBXProject "Youtube" */;
 			compatibilityVersion = "Xcode 14.0";
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
@@ -219,7 +219,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				728016DA2BD41D27003416C9 /* youtubeSplash */,
+				728016DA2BD41D27003416C9 /* Youtube */,
 			);
 		};
 /* End PBXProject section */
@@ -244,7 +244,7 @@
 			files = (
 				728016E12BD41D27003416C9 /* ContentView.swift in Sources */,
 				724D5CE52BDA52940019620F /* VideoView.swift in Sources */,
-				728016DF2BD41D27003416C9 /* youtubeSplashApp.swift in Sources */,
+				728016DF2BD41D27003416C9 /* YoutubeApp.swift in Sources */,
 				728016F02BD41D7B003416C9 /* LottieView.swift in Sources */,
 				FEEDFACE0000000000000007 /* Theme.swift in Sources */,
 				FEEDFACE0000000000000009 /* FilterBar.swift in Sources */,
@@ -395,7 +395,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_ASSET_PATHS = "\"youtubeSplash/Preview Content\"";
+				DEVELOPMENT_ASSET_PATHS = "\"Youtube/Preview Content\"";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -423,7 +423,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_ASSET_PATHS = "\"youtubeSplash/Preview Content\"";
+				DEVELOPMENT_ASSET_PATHS = "\"Youtube/Preview Content\"";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -447,7 +447,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		728016D62BD41D27003416C9 /* Build configuration list for PBXProject "youtubeSplash" */ = {
+		728016D62BD41D27003416C9 /* Build configuration list for PBXProject "Youtube" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				728016E72BD41D29003416C9 /* Debug */,
@@ -456,7 +456,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		728016E92BD41D29003416C9 /* Build configuration list for PBXNativeTarget "youtubeSplash" */ = {
+		728016E92BD41D29003416C9 /* Build configuration list for PBXNativeTarget "Youtube" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				728016EA2BD41D29003416C9 /* Debug */,

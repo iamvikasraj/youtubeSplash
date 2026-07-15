@@ -1,6 +1,6 @@
 //
 //  FeedVideo.swift
-//  youtubeSplash
+//  Youtube
 //
 //  The home-feed data. Each entry points at a real streaming video so the
 //  feed plays actual portfolio clips instead of placeholder thumbnails.

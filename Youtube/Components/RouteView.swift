@@ -1,6 +1,6 @@
 //
 //  RouteView.swift
-//  youtubeSplash
+//  Youtube
 //
 //  Full-screen page pushed for the navigation destinations
 //  (search, notifications, shareplay, create), plus a simple

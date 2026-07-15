@@ -1,6 +1,6 @@
 //
 //  ChannelsScreen.swift
-//  youtubeSplash
+//  Youtube
 //
 //  Subscriptions tab: subscribed-channel avatars, filter chips, a Shorts
 //  shelf, and subscription video cards.

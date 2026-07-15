@@ -1,6 +1,6 @@
 //
 //  YouScreen.swift
-//  youtubeSplash
+//  Youtube
 //
 //  Account tab: accounts bar, profile header, History and Playlists
 //  shelves, and the library menu list.

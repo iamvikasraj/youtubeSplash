@@ -1,6 +1,6 @@
 //
 //  BottomNav.swift
-//  youtubeSplash
+//  Youtube
 //
 //  Created by Vikas Yadav on 21/04/24.
 //

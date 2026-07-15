@@ -1,6 +1,6 @@
 //
 //  SplashScreen.swift
-//  youtubeSplash
+//  Youtube
 //
 //  The in-app splash: plays the YouTube Lottie animation once, then
 //  calls `onFinished` after `Theme.Splash.duration` so the host can

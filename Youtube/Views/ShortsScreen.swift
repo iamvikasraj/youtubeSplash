@@ -1,6 +1,6 @@
 //
 //  ShortsScreen.swift
-//  youtubeSplash
+//  Youtube
 //
 //  TikTok-style vertical paging Shorts feed, matched to the Figma spec:
 //  full-bleed page, right-side action rail, bottom channel/title/music

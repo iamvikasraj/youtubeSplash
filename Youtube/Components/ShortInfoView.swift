@@ -1,6 +1,6 @@
 //
 //  ShortInfoView.swift
-//  youtubeSplash
+//  Youtube
 //
 //  The left-side info block on a Short. Only the @handle and title are
 //  guaranteed; everything else is optional:

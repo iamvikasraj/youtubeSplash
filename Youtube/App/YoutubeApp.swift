@@ -1,6 +1,6 @@
 //
-//  youtubeSplashApp.swift
-//  youtubeSplash
+//  YoutubeApp.swift
+//  Youtube
 //
 //  Created by Vikas Yadav on 20/04/24.
 //
@@ -8,7 +8,7 @@
 import SwiftUI
 
 @main
-struct youtubeSplashApp: App {
+struct YoutubeApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView()

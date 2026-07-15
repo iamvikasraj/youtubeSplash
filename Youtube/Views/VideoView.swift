@@ -1,6 +1,6 @@
 //
 //  VideoView.swift
-//  youtubeSplash
+//  Youtube
 //
 //  Created by Vikas Yadav on 25/04/24.
 //

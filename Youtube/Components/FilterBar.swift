@@ -1,6 +1,6 @@
 //
 //  FilterBar.swift
-//  youtubeSplash
+//  Youtube
 //
 //  Horizontally-scrolling category chips shown under the top nav,
 //  mirroring YouTube's home feed filters.

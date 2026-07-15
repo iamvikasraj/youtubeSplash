@@ -1,6 +1,6 @@
 //
 //  HomeScreen.swift
-//  youtubeSplash
+//  Youtube
 //
 //  The Home tab: top nav + filter chips pinned above a scrolling feed.
 //  The header slides up out of view when scrolling down and slides back
