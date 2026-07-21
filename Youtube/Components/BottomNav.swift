@@ -20,11 +20,12 @@ struct BottomNav: View {
                 .frame(maxWidth: .infinity)
                 .frame(height: 0.5)
 
-            HStack(alignment: .center, spacing: 28) {
+            // Figma: five equal-width columns, top-aligned, no inter-item gap.
+            HStack(alignment: .top, spacing: 0) {
                 tabItem(.home)
-                tabItem(.shorts, width: 65)
+                tabItem(.shorts)
                 createButton
-                tabItem(.channels, width: 65)
+                tabItem(.channels)
                 tabItem(.you)
             }
             .padding(.top, 5)
@@ -40,18 +41,23 @@ struct BottomNav: View {
         }
     }
 
-    private func tabItem(_ tab: AppTab, width: CGFloat? = nil) -> some View {
+    private func tabItem(_ tab: AppTab) -> some View {
         let isSelected = router.selectedTab == tab
         return Button {
-            router.selectedTab = tab
+            guard router.selectedTab != tab else { return }
+            withAnimation(.easeOut(duration: 0.18)) {
+                router.selectedTab = tab
+            }
         } label: {
             VStack(alignment: .center, spacing: 2) {
                 icon(for: tab, selected: isSelected)
                 Text(tab.title)
                     .font(Theme.tabLabel())
                     .foregroundStyle(.white)
+                    .lineLimit(1)
+                    .fixedSize()
             }
-            .frame(width: width)
+            .frame(maxWidth: .infinity)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -61,26 +67,20 @@ struct BottomNav: View {
     // circle with a hairline ring; the other icons render as-is.
     @ViewBuilder
     private func icon(for tab: AppTab, selected: Bool) -> some View {
-        let image = Image(selected ? tab.activeIcon : tab.icon)
-            .resizable()
-            .scaledToFit()
-            .frame(width: 24, height: 24)
-
         if tab == .you {
-            image
-                .clipShape(Circle())
-                .overlay {
-                    Circle().strokeBorder(Color(hex: 0xD9D9D9), lineWidth: 0.5)
-                }
+            ProfileAvatar(size: 24, showsBorder: true)
         } else {
-            image
+            Image(selected ? tab.activeIcon : tab.icon)
+                .resizable()
+                .scaledToFit()
+                .frame(width: 24, height: 24)
         }
     }
 
     // Figma: 36pt #494A49 circle with a #D9D9D9 plus (18×2 rounded arms).
     private var createButton: some View {
         Button {
-            router.path.append(.create)
+            router.showCreateSheet = true
         } label: {
             ZStack {
                 Circle()
@@ -93,6 +93,7 @@ struct BottomNav: View {
                     .frame(width: 18, height: 2)
             }
             .frame(width: 36, height: 36)
+            .frame(maxWidth: .infinity)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)

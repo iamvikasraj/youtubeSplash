@@ -28,6 +28,11 @@
 		FEEDFACE0000000000000015 /* ChannelsScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = FEEDFACE0000000000000014 /* ChannelsScreen.swift */; };
 		FEEDFACE0000000000000017 /* YouScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = FEEDFACE0000000000000016 /* YouScreen.swift */; };
 		FEEDFACE0000000000000019 /* RouteView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FEEDFACE0000000000000018 /* RouteView.swift */; };
+		FEEDFACE0000000000000021 /* HomeShortsShelf.swift in Sources */ = {isa = PBXBuildFile; fileRef = FEEDFACE0000000000000020 /* HomeShortsShelf.swift */; };
+		FEEDFACE0000000000000023 /* CreateSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = FEEDFACE0000000000000022 /* CreateSheet.swift */; };
+		FEEDFACE0000000000000025 /* CollapsingTopHeader.swift in Sources */ = {isa = PBXBuildFile; fileRef = FEEDFACE0000000000000024 /* CollapsingTopHeader.swift */; };
+		FEEDFACE0000000000000027 /* LoopingVideoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FEEDFACE0000000000000026 /* LoopingVideoView.swift */; };
+		FEEDFACE0000000000000029 /* ProfileAvatar.swift in Sources */ = {isa = PBXBuildFile; fileRef = FEEDFACE0000000000000028 /* ProfileAvatar.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -52,6 +57,11 @@
 		FEEDFACE0000000000000014 /* ChannelsScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChannelsScreen.swift; sourceTree = "<group>"; };
 		FEEDFACE0000000000000016 /* YouScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YouScreen.swift; sourceTree = "<group>"; };
 		FEEDFACE0000000000000018 /* RouteView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RouteView.swift; sourceTree = "<group>"; };
+		FEEDFACE0000000000000020 /* HomeShortsShelf.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeShortsShelf.swift; sourceTree = "<group>"; };
+		FEEDFACE0000000000000022 /* CreateSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreateSheet.swift; sourceTree = "<group>"; };
+		FEEDFACE0000000000000024 /* CollapsingTopHeader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CollapsingTopHeader.swift; sourceTree = "<group>"; };
+		FEEDFACE0000000000000026 /* LoopingVideoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoopingVideoView.swift; sourceTree = "<group>"; };
+		FEEDFACE0000000000000028 /* ProfileAvatar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileAvatar.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -144,6 +154,11 @@
 				FEEDFACE0000000000000008 /* FilterBar.swift */,
 				FEEDFACE0000000000000018 /* RouteView.swift */,
 				FEEDFACE000000000000001D /* ShortInfoView.swift */,
+				FEEDFACE0000000000000020 /* HomeShortsShelf.swift */,
+				FEEDFACE0000000000000022 /* CreateSheet.swift */,
+				FEEDFACE0000000000000024 /* CollapsingTopHeader.swift */,
+				FEEDFACE0000000000000026 /* LoopingVideoView.swift */,
+				FEEDFACE0000000000000028 /* ProfileAvatar.swift */,
 				728016EF2BD41D7B003416C9 /* LottieView.swift */,
 			);
 			path = Components;
@@ -257,6 +272,11 @@
 				FEEDFACE0000000000000015 /* ChannelsScreen.swift in Sources */,
 				FEEDFACE0000000000000017 /* YouScreen.swift in Sources */,
 				FEEDFACE0000000000000019 /* RouteView.swift in Sources */,
+				FEEDFACE0000000000000021 /* HomeShortsShelf.swift in Sources */,
+				FEEDFACE0000000000000023 /* CreateSheet.swift in Sources */,
+				FEEDFACE0000000000000025 /* CollapsingTopHeader.swift in Sources */,
+				FEEDFACE0000000000000027 /* LoopingVideoView.swift in Sources */,
+				FEEDFACE0000000000000029 /* ProfileAvatar.swift in Sources */,
 				721ED9C62BD5028C0034F2B8 /* BottomNav.swift in Sources */,
 				721ED9C42BD470990034F2B8 /* TopNav.swift in Sources */,
 			);

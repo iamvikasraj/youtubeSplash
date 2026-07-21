@@ -76,7 +76,7 @@ struct ShortsScreen: View {
 // MARK: - Model
 
 private struct ShortItem: Identifiable {
-    let id = UUID()
+    let id: String
     let handle: String
     let title: String
     var music: String? = nil            // optional "original audio" chip
@@ -84,33 +84,32 @@ private struct ShortItem: Identifiable {
     let likes: String
     let comments: String
     let remixes: String
-    let gradient: [Color]
+    let videoURL: URL
 
-    static let samples: [ShortItem] = [
-        // Has music, no search chip.
-        ShortItem(handle: "@Wrestlingvaulrshort",
-                  title: "“Japan Hotel Room Was Too Small” - Big Show",
-                  music: "Such a Whore (Instrumental) · JVLA",
-                  likes: "14k", comments: "41", remixes: "1.2k",
-                  gradient: [Color(red: 0.20, green: 0.15, blue: 0.28), ShortStyle.surface]),
-        // Search suggestion chip, no music.
-        ShortItem(handle: "@LoveCricket",
-                  title: "“Do you want to talk about Virat?”",
-                  searchSuggestion: "jaspreet singh jassi",
-                  likes: "8.2k", comments: "126", remixes: "340",
-                  gradient: [Color(red: 0.10, green: 0.18, blue: 0.26), ShortStyle.surface]),
-        // Hashtag (bolded) + music.
-        ShortItem(handle: "@InsightsByApoorv",
-                  title: "When a $200 Billion Man Feels Poor #Reliance",
-                  music: "yeah sure · trending",
-                  likes: "212k", comments: "3.4k", remixes: "5.6k",
-                  gradient: [Color(red: 0.24, green: 0.14, blue: 0.10), ShortStyle.surface]),
-        // Minimal — only @handle and title.
-        ShortItem(handle: "@RahmanFacts",
-                  title: "Drunk Guitarist Misbehaved With A.R. Rahman",
-                  likes: "57k", comments: "902", remixes: "88",
-                  gradient: [Color(red: 0.12, green: 0.20, blue: 0.16), ShortStyle.surface]),
-    ]
+    /// Portfolio clips remapped as Shorts pages.
+    static let samples: [ShortItem] = {
+        let meta: [(likes: String, comments: String, remixes: String, music: String?)] = [
+            ("14k", "41", "1.2k", "Such a Whore (Instrumental) · JVLA"),
+            ("8.2k", "126", "340", nil),
+            ("212k", "3.4k", "5.6k", "yeah sure · trending"),
+            ("57k", "902", "88", nil),
+            ("31k", "210", "640", "original audio"),
+            ("9.7k", "88", "120", nil),
+            ("45k", "1.1k", "2.4k", "Rive loops"),
+        ]
+        return zip(FeedVideo.portfolio, meta).map { video, m in
+            ShortItem(
+                id: video.id,
+                handle: "@\(video.channel.replacingOccurrences(of: " ", with: ""))",
+                title: video.title,
+                music: m.music,
+                likes: m.likes,
+                comments: m.comments,
+                remixes: m.remixes,
+                videoURL: video.videoURL
+            )
+        }
+    }()
 }
 
 // MARK: - Style tokens (from the Figma spec)
@@ -138,7 +137,8 @@ private struct ShortPage: View {
 
     var body: some View {
         ZStack(alignment: .bottom) {
-            LinearGradient(colors: short.gradient, startPoint: .top, endPoint: .bottom)
+            LoopingVideoView(url: short.videoURL, isPlaying: isActive && !isScrolling)
+                .background(ShortStyle.surface)
 
             VStack(spacing: 0) {
                 HStack(alignment: .bottom, spacing: 8) {

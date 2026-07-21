@@ -48,7 +48,7 @@ enum AppTab: String, CaseIterable, Identifiable {
 
 /// Pushed page destinations reached from tappable chrome (top nav + create).
 enum AppRoute: String, Hashable {
-    case search, notifications, shareplay, create
+    case search, notifications, shareplay, create, settings
 
     var title: String {
         switch self {
@@ -56,6 +56,7 @@ enum AppRoute: String, Hashable {
         case .notifications: return "Notifications"
         case .shareplay: return "SharePlay"
         case .create: return "Create"
+        case .settings: return "Settings"
         }
     }
 
@@ -65,6 +66,7 @@ enum AppRoute: String, Hashable {
         case .notifications: return "bell"
         case .shareplay: return "shareplay"
         case .create: return "plus.circle"
+        case .settings: return "gearshape"
         }
     }
 }
@@ -75,4 +77,6 @@ final class AppRouter {
     /// Navigation stack for pushed full-screen pages.
     var path: [AppRoute] = []
     var selectedFilter: String = "All"
+    /// Custom create bottom sheet (center "+" on the tab bar).
+    var showCreateSheet = false
 }

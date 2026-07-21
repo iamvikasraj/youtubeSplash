@@ -1,0 +1,13 @@
+<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Frame 80">
+<rect x="1" y="1" width="38" height="38" rx="19" fill="#473B4E" fill-opacity="0.5"/>
+<rect x="1" y="1" width="38" height="38" rx="19" stroke="url(#paint0_linear_0_6)" stroke-width="2"/>
+<path id="Star 3" d="M19.5 10C21.2377 14.9042 25.0958 18.7623 30 20.5C25.0958 22.2377 21.2377 26.0958 19.5 31C17.7623 26.0958 13.9042 22.2377 9 20.5C13.9042 18.7623 17.7623 14.9042 19.5 10Z" fill="white"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_6" x1="4.5" y1="9" x2="33" y2="36.5" gradientUnits="userSpaceOnUse">
+<stop stop-color="#8C0C8C"/>
+<stop offset="1" stop-color="#EE4158"/>
+</linearGradient>
+</defs>
+</svg>

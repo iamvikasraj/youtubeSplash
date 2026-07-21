@@ -23,8 +23,8 @@ enum Theme {
         static let secondaryText = Color(red: 0.667, green: 0.667, blue: 0.667)
         /// Avatar / metadata skeleton placeholder.
         static let skeleton = Color(red: 0.24, green: 0.24, blue: 0.24)
-        /// Unselected filter chip background.
-        static let chip = Color(red: 0.17, green: 0.17, blue: 0.17)
+        /// Unselected filter chip background (Figma ≈ #272727).
+        static let chip = Color(hex: 0x272727)
         /// Slightly darker avatar circle placeholder.
         static let avatar = Color(red: 0.22, green: 0.22, blue: 0.22)
         /// Hairline divider above the tab bar.
@@ -37,6 +37,19 @@ enum Theme {
         static let feedHorizontalPadding: CGFloat = 12
         /// Standard edge padding for the top nav.
         static let navPadding: CGFloat = 16
+        /// Horizontal inset used by the You tab (Figma: 16).
+        static let youHorizontalPadding: CGFloat = 16
+    }
+
+    /// You-tab colors from Figma 2105:683.
+    enum You {
+        static let primaryText = Color(hex: 0xEEEFEF)
+        static let secondaryText = Color(hex: 0xAAAAAA)
+        static let icon = Color(hex: 0xF1F1F1)
+        static let chipBorder = Color(hex: 0x4A4A4A)
+        static let thumb = Color(hex: 0x5D707A)
+        static let playlistBack = Color(hex: 0x4A5C66)
+        static let progress = Color(hex: 0xFF0023)
     }
 
     /// Splash timing.

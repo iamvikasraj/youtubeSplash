@@ -6,20 +6,20 @@
 //
 
 import SwiftUI
-import AVFoundation
 
 struct VideoView: View {
     /// The active feed filter; kept for API compatibility with the header.
     let filter: String
 
-    /// The row currently in focus; it autoplays while the others show a poster.
-    @State private var activeVideo: FeedVideo.ID?
-
     private var videos: [FeedVideo] { FeedVideo.filtered(by: filter) }
 
     var body: some View {
         // No ScrollView here: the parent screen wraps this in one.
-        LazyVStack(spacing: 0) {
+        // Figma: 5pt under chrome, 32pt between Shorts shelf and videos,
+        // and 32pt between each long-form card.
+        LazyVStack(spacing: 32) {
+            HomeShortsShelf()
+
             ForEach(videos) { video in
                 VStack(spacing: 0) {
                     thumbnail(for: video)
@@ -27,16 +27,18 @@ struct VideoView: View {
                 }
             }
         }
+        .padding(.top, 5)
         // Re-render (and animate) when the selected filter changes the list.
         .animation(.easeInOut(duration: 0.2), value: filter)
     }
 
     // Avatar + title + metadata + "more" button, matching the Figma card.
     private func infoRow(for video: FeedVideo) -> some View {
-        HStack(alignment: .top, spacing: 4) {
-            HStack(alignment: .top, spacing: 10) {
+        HStack(alignment: .top, spacing: 0) {
+            HStack(alignment: .top, spacing: 12) {
+                // Figma: 36×36 circle, top-aligned with the title.
                 Text(video.monogram)
-                    .font(.system(size: 15, weight: .semibold))
+                    .font(.system(size: 13, weight: .semibold))
                     .foregroundStyle(.white)
                     .minimumScaleFactor(0.5)
                     .lineLimit(1)
@@ -45,7 +47,7 @@ struct VideoView: View {
 
                 VStack(alignment: .leading, spacing: 4) {
                     Text(video.title)
-                        .font(.system(size: 15))
+                        .font(.system(size: 15, weight: .medium))
                         .tracking(0.15)
                         .foregroundStyle(.white)
                         .lineLimit(2)
@@ -61,10 +63,9 @@ struct VideoView: View {
                 .font(.system(size: 15))
                 .rotationEffect(.degrees(90))
                 .foregroundStyle(.white)
-                .frame(width: 20, height: 20)
+                .frame(width: 32, height: 32)
         }
-        .padding(.horizontal, 15)
-        .padding(.vertical, 12)
+        .padding(12)
     }
 
     // "Channel name • 100 views • 2 weeks ago" with 2pt dot separators.
@@ -92,113 +93,12 @@ struct VideoView: View {
             .frame(width: 2, height: 2)
     }
 
-    // Thumbnail — edge-to-edge, 16:9 like the real feed. The poster sits behind
-    // a muted, looping player that plays only while this row is in focus.
+    // Thumbnail — edge-to-edge 16:9 muted loop from the portfolio URL.
     private func thumbnail(for video: FeedVideo) -> some View {
-        ZStack {
-            PosterImage(url: video.videoURL)
-            if activeVideo == video.id {
-                LoopingPlayer(url: video.videoURL)
-                    .transition(.opacity)
-            }
-        }
-        .aspectRatio(16.0 / 9.0, contentMode: .fit)
-        .frame(maxWidth: .infinity)
-        .background(Theme.Palette.mediaPlaceholder)
-        .clipped()
-        // Autoplay the row once it's mostly on screen. We only *take over* on
-        // becoming visible and never clear on leaving, so the current video keeps
-        // playing until the next row claims focus — this avoids spinning players
-        // up and down (and the AVFoundation "invalidated" log spam) when a row
-        // wobbles across the threshold mid-scroll.
-        .onScrollVisibilityChange(threshold: 0.7) { visible in
-            if visible {
-                activeVideo = video.id
-            }
-        }
-    }
-}
-
-/// A muted, seamlessly-looping video with no playback controls, used as the
-/// feed's autoplaying preview.
-private struct LoopingPlayer: UIViewRepresentable {
-    let url: URL
-
-    func makeCoordinator() -> Coordinator { Coordinator() }
-
-    func makeUIView(context: Context) -> PlayerLayerView {
-        let view = PlayerLayerView()
-        view.playerLayer.videoGravity = .resizeAspectFill
-
-        let item = AVPlayerItem(url: url)
-        let queue = AVQueuePlayer(playerItem: item)
-        queue.isMuted = true
-        context.coordinator.looper = AVPlayerLooper(player: queue, templateItem: item)
-        context.coordinator.player = queue
-
-        view.playerLayer.player = queue
-        queue.play()
-        return view
-    }
-
-    func updateUIView(_ uiView: PlayerLayerView, context: Context) {}
-
-    static func dismantleUIView(_ uiView: PlayerLayerView, coordinator: Coordinator) {
-        coordinator.player?.pause()
-        uiView.playerLayer.player = nil
-    }
-
-    final class Coordinator {
-        var player: AVQueuePlayer?
-        var looper: AVPlayerLooper?
-    }
-}
-
-/// A `UIView` whose backing layer is an `AVPlayerLayer`.
-private final class PlayerLayerView: UIView {
-    override static var layerClass: AnyClass { AVPlayerLayer.self }
-    var playerLayer: AVPlayerLayer { layer as! AVPlayerLayer }
-}
-
-/// Renders the first frame of a remote video as a still poster. Generated
-/// frames are cached so scrolling a row off and back on doesn't reload it.
-private struct PosterImage: View {
-    let url: URL
-    @State private var image: UIImage?
-
-    private static let cache = NSCache<NSURL, UIImage>()
-
-    var body: some View {
-        Group {
-            if let image {
-                Image(uiImage: image)
-                    .resizable()
-                    .scaledToFill()
-            } else {
-                Theme.Palette.mediaPlaceholder
-            }
-        }
-        .task(id: url) {
-            if let cached = Self.cache.object(forKey: url as NSURL) {
-                image = cached
-                return
-            }
-            if let frame = await Self.firstFrame(of: url) {
-                Self.cache.setObject(frame, forKey: url as NSURL)
-                image = frame
-            }
-        }
-    }
-
-    private static func firstFrame(of url: URL) async -> UIImage? {
-        let asset = AVURLAsset(url: url)
-        let generator = AVAssetImageGenerator(asset: asset)
-        generator.appliesPreferredTrackTransform = true
-        let time = CMTime(seconds: 0.1, preferredTimescale: 600)
-        guard let cgImage = try? await generator.image(at: time).image else {
-            return nil
-        }
-        return UIImage(cgImage: cgImage)
+        FeedVideoThumb(url: video.videoURL)
+            .aspectRatio(16.0 / 9.0, contentMode: .fit)
+            .frame(maxWidth: .infinity)
+            .clipped()
     }
 }
 

@@ -42,14 +42,27 @@ struct ContentView: View {
     private var rootView: some View {
         @Bindable var router = router
         return NavigationStack(path: $router.path) {
-            Group {
-                switch router.selectedTab {
-                case .home: HomeScreen()
-                case .shorts: ShortsScreen()
-                case .channels: ChannelsScreen()
-                case .you: YouScreen()
+            ZStack {
+                Group {
+                    switch router.selectedTab {
+                    case .home: HomeScreen()
+                    case .shorts: ShortsScreen()
+                    case .channels: ChannelsScreen()
+                    case .you: YouScreen()
+                    }
                 }
+                // Identity change so the tab transition runs on every switch.
+                .id(router.selectedTab)
+                // Slight upward settle — like the page scrolls up into place.
+                // Offset only (no crossfade).
+                .transition(
+                    .asymmetric(
+                        insertion: .offset(y: 18),
+                        removal: .identity
+                    )
+                )
             }
+            .animation(.easeOut(duration: 0.18), value: router.selectedTab)
             // Explicit dark backing so no system-light surface leaks through a
             // tab screen where its content doesn't cover.
             .background(Theme.Palette.background.ignoresSafeArea())
@@ -62,6 +75,14 @@ struct ContentView: View {
             }
         }
         .environment(router)
+        .sheet(isPresented: $router.showCreateSheet) {
+            CreateSheet()
+                // Custom Figma sheet — pure black canvas, no system grabber.
+                .presentationDetents([.large])
+                .presentationDragIndicator(.hidden)
+                .presentationCornerRadius(0)
+                .presentationBackground(Color.black)
+        }
     }
 }
 
