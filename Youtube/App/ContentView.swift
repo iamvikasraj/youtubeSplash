@@ -3,6 +3,7 @@ import SwiftUI
 struct ContentView: View {
     @State private var router = AppRouter()
     @State private var topInset: CGFloat = 0
+    @State private var showSplash = true
 
     var body: some View {
         ZStack {
@@ -10,8 +11,15 @@ struct ContentView: View {
             Theme.Palette.background
                 .ignoresSafeArea()
 
-            // Splash screen removed for now — launch straight into the app.
-            rootView
+            if showSplash {
+                SplashScreen {
+                    withAnimation(.easeOut(duration: 0.35)) { showSplash = false }
+                }
+                .transition(.opacity)
+            } else {
+                rootView
+                    .transition(.opacity)
+            }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         // Measure the real top safe-area inset from a layer that respects it
@@ -28,7 +36,7 @@ struct ContentView: View {
         // while the header slides up beneath it. Shorts is full-bleed video, so
         // it opts out and runs edge-to-edge behind the Dynamic Island.
         .overlay(alignment: .top) {
-            if router.selectedTab != .shorts {
+            if !showSplash && router.selectedTab != .shorts {
                 Theme.Palette.chrome
                     .frame(height: topInset)
                     .frame(maxWidth: .infinity)
@@ -75,13 +83,10 @@ struct ContentView: View {
             }
         }
         .environment(router)
-        .sheet(isPresented: $router.showCreateSheet) {
+        // Full-page create screen (Figma 2225:31) — the #0F0F0F canvas fills
+        // the whole screen, so this is a cover, not a half bottom sheet.
+        .fullScreenCover(isPresented: $router.showCreateSheet) {
             CreateSheet()
-                // Custom Figma sheet — pure black canvas, no system grabber.
-                .presentationDetents([.large])
-                .presentationDragIndicator(.hidden)
-                .presentationCornerRadius(0)
-                .presentationBackground(Color.black)
         }
     }
 }

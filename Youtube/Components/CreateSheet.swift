@@ -2,8 +2,9 @@
 //  CreateSheet.swift
 //  Youtube
 //
-//  Custom create bottom sheet — Figma node 2107:1576.
-//  Not the system sheet chrome: olive camera stage + mode tabs.
+//  Full-page create screen — Figma node 2107:1576 (wrapper 2225:31).
+//  Presented as a fullScreenCover: #0F0F0F canvas, olive camera stage,
+//  mode tabs below.
 //
 
 import SwiftUI
@@ -28,17 +29,17 @@ struct CreateSheet: View {
                 .padding(.top, 10)
                 .padding(.bottom, 8)
         }
-        .padding(.top, 8)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-        // Figma: full black canvas behind the olive stage.
-        .background(Color.black.ignoresSafeArea())
+        // Full-page canvas (Figma 2225:31): #0F0F0F fills the screen, stage
+        // starts at the safe-area top (Figma y 59).
+        .background(Theme.Palette.background.ignoresSafeArea())
     }
 
-    // MARK: - Camera stage (Figma Frame 77: #3E533C, 16pt radius)
+    // MARK: - Camera stage (Figma Frame 77: #272727, 16pt radius)
 
     private var cameraStage: some View {
         ZStack {
-            Color(hex: 0x3E533C)
+            Color(hex: 0x272727)
 
             VStack(spacing: 0) {
                 // Drag handle — Figma 361×9 #68776D
@@ -56,14 +57,15 @@ struct CreateSheet: View {
 
                 bottomControls
                     .padding(.horizontal, 13)
-                    .padding(.bottom, 35)
+                    // Figma: record cluster sits 105pt above the stage bottom.
+                    .padding(.bottom, 105)
             }
 
             // Right tool rail — vertically centered in mid area (Figma y≈226)
             HStack {
                 Spacer(minLength: 0)
                 toolRail
-                    .padding(.trailing, 2)
+                    .padding(.trailing, 16)
             }
             .padding(.top, 140)
             .frame(maxHeight: .infinity, alignment: .top)
@@ -113,14 +115,21 @@ struct CreateSheet: View {
         }
     }
 
-    // Figma: labels trailing, icons in #384438 pill (gap 26, py 18, px 15)
+    /// One row of the tool rail: an asset icon, or the "15s" duration label.
+    private enum RailGlyph {
+        case icon(String)
+        case text(String)
+    }
+
+    // Figma: labels trailing, distinct glyphs in a 40pt-wide #384438 pill
+    // (gap 26, py 18, radius 24). Duration is a "15s" text label, not an icon.
     private var toolRail: some View {
-        let items: [(String, String)] = [
-            ("Flip", "createTool"),
-            ("Timer", "createTool"),
-            ("Duration", "createTool"),
-            ("Effects", "createTool"),
-            ("More", "createTool"),
+        let items: [(String, RailGlyph)] = [
+            ("Flip", .icon("createFlip")),
+            ("Timer", .icon("createTimer")),
+            ("Duration", .text("15s")),
+            ("Effects", .icon("createEffects")),
+            ("More", .icon("createMore")),
         ]
 
         return HStack(alignment: .center, spacing: 8) {
@@ -135,15 +144,25 @@ struct CreateSheet: View {
 
             VStack(spacing: 26) {
                 ForEach(items, id: \.0) { item in
-                    Image(item.1)
-                        .resizable()
-                        .scaledToFit()
-                        .frame(width: 24, height: 24)
+                    Group {
+                        switch item.1 {
+                        case .icon(let name):
+                            Image(name)
+                                .resizable()
+                                .scaledToFit()
+                        case .text(let label):
+                            Text(label)
+                                .font(.system(size: 16, weight: .medium))
+                                .foregroundStyle(.white)
+                                .fixedSize()
+                        }
+                    }
+                    .frame(width: 24, height: 24)
                 }
             }
-            .padding(.horizontal, 15)
+            .frame(width: 40)
             .padding(.vertical, 18)
-            .background(Color(hex: 0x384438), in: Capsule())
+            .background(Color(hex: 0x384438), in: RoundedRectangle(cornerRadius: 24, style: .continuous))
         }
     }
 
