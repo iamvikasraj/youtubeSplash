@@ -52,12 +52,6 @@ enum Theme {
         static let progress = Color(hex: 0xFF0023)
     }
 
-    /// Splash timing.
-    enum Splash {
-        /// How long the Lottie splash plays before revealing the app.
-        static let duration: TimeInterval = 2.5
-    }
-
     /// Bottom-tab label font (Figma: SF Pro Regular 9).
     static func tabLabel() -> Font {
         Font.custom("SF Pro", size: 9)

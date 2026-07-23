@@ -3,8 +3,8 @@
 //  Youtube
 //
 //  The in-app splash: plays the YouTube Lottie animation once, then
-//  calls `onFinished` after `Theme.Splash.duration` so the host can
-//  swap in the main app.
+//  calls `onFinished` from the animation's own completion so the host
+//  can swap in the main app — no separate timer to drift out of sync.
 //
 
 import SwiftUI
@@ -14,13 +14,8 @@ struct SplashScreen: View {
     var onFinished: () -> Void
 
     var body: some View {
-        LottieView(name: "youtube", loopmode: .playOnce, animationSpeed: 1)
+        LottieView(name: "youtube", loopmode: .playOnce, animationSpeed: 1, onFinished: onFinished)
             .scaleEffect(0.4)
-            .onAppear {
-                DispatchQueue.main.asyncAfter(deadline: .now() + Theme.Splash.duration) {
-                    onFinished()
-                }
-            }
     }
 }
 
